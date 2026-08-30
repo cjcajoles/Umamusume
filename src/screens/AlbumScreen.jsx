@@ -38,7 +38,7 @@ function CharacterDetail({ character, starLevel, isFavorite, favoritesFull, onTo
 
 export default function AlbumScreen({ state, toggleFavorite, onNavigate }) {
   const [selectedId, setSelectedId] = useState(null)
-  const unlockedCount = Object.keys(state.unlocked).length
+  const unlockedCount = CHARACTERS.filter((c) => state.unlocked[c.id]).length
   const selected = CHARACTERS.find((c) => c.id === selectedId)
 
   return (
